@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Account Simulator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .container {
+        background-color: #fff;
+        padding: 30px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        text-align: center;
+        width: 300px;
+    }
+    h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+    input[type="number"] {
+        width: 80%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    button {
+        padding: 10px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .deposit {
+        background-color: #4CAF50;
+        color: white;
+    }
+    .withdraw {
+        background-color: #f44336;
+        color: white;
+    }
+    .balance {
+        margin-top: 20px;
+        font-size: 1.2em;
+        color: #333;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Bank Account</h2>
+    <input type="number" id="amount" placeholder="Enter amount" min="0">
+    <br>
+    <button class="deposit" onclick="deposit()">Deposit</button>
+    <button class="withdraw" onclick="withdraw()">Withdraw</button>
+    <div class="balance">
+        Balance: $<span id="balance">0</span>
+    </div>
+</div>
+
+<script>
+    let balance = 0;
+
+    function deposit() {
+        let amount = parseFloat(document.getElementById('amount').value);
+        if (isNaN(amount) || amount <= 0) {
+            alert('Enter a valid amount');
+            return;
+        }
+        balance += amount;
+        document.getElementById('balance').innerText = balance.toFixed(2);
+        document.getElementById('amount').value = '';
+    }
+
+    function withdraw() {
+        let amount = parseFloat(document.getElementById('amount').value);
+        if (isNaN(amount) || amount <= 0) {
+            alert('Enter a valid amount');
+            return;
+        }
+        if (amount > balance) {
+            alert('Insufficient balance!');
+            return;
+        }
+        balance -= amount;
+        document.getElementById('balance').innerText = balance.toFixed(2);
+        document.getElementById('amount').value = '';
+    }
+</script>
+
+</body>
+</html>

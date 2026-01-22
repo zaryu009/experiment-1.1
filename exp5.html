@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Shop</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background: #f5f5f5;
+}
+
+h1 {
+  text-align: center;
+}
+
+.filters {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.filters button {
+  padding: 8px 15px;
+  margin: 5px;
+  border: none;
+  background: #232f3e;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.filters button:hover {
+  background: #ff9900;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.price {
+  color: green;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<h1>Mini Amazon Store</h1>
+<div class="filters">
+  <button onclick="filterProducts('all')">All</button>
+  <button onclick="filterProducts('electronics')">Electronics</button>
+  <button onclick="filterProducts('clothes')">Clothes</button>
+</div>
+<div class="products">
+  <div class="card electronics">
+    <img src="https://via.placeholder.com/200">
+    <h3>Smartphone</h3>
+    <p class="price">₹15,000</p>
+  </div>
+  <div class="card clothes">
+    <img src="https://via.placeholder.com/200">
+    <h3>T-Shirt</h3>
+    <p class="price">₹499</p>
+  </div>
+  <div class="card electronics">
+    <img src="https://via.placeholder.com/200">
+    <h3>Headphones</h3>
+    <p class="price">₹1,999</p>
+  </div>
+  <div class="card clothes">
+    <img src="https://via.placeholder.com/200">
+    <h3>Jacket</h3>
+    <p class="price">₹2,499</p>
+  </div>
+</div>
+<script>
+function filterProducts(category) {
+  let cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    if (category === 'all' || card.classList.contains(category)) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+</script>
+</body>
+</html>
